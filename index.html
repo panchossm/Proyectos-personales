@@ -1,3 +1,9 @@
+
+Web final von modo avión con icono 
+
+
+
+
 <!-- 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 -->
 <!-- 🟦 INICIO BLOQUE 1: ESTILOS Y CABECERA  -->
 <!-- 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 -->
@@ -5,8 +11,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; script-src 'self' 'unsafe-inline' blob:;">
   <title>Mis Gastos Pro</title>
+  <link id="appIcon" rel="apple-touch-icon" href="">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, shrink-to-fit=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -51,6 +57,7 @@
 <!-- 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 -->
 <!-- 🟦 FIN BLOQUE 1                         -->
 <!-- 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 -->
+
 
 <!-- 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 -->
 <!-- 🟩 INICIO BLOQUE 2: PANTALLA HTML       -->
@@ -212,6 +219,7 @@ function killAll(){
 // 🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨
 // 🟨 FIN BLOQUE 3
 // 🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨
+
 // 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
 // 🟥 INICIO BLOQUE 4: RESPALDO Y SAFARI
 // 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
@@ -383,6 +391,29 @@ document.addEventListener('touchmove',(e)=>{
   }
 },{passive:false});
 
+// 🎨 GENERADOR DE ÍCONO PERSONALIZADO PARA PANTALLA DE INICIO IOS
+(function generarIconoApp(){
+  const c=document.createElement('canvas');
+  c.width=512; c.height=512;
+  const ctx=c.getContext('2d');
+  const grad=ctx.createLinearGradient(0,0,512,512);
+  grad.addColorStop(0,'#007aff');
+  grad.addColorStop(1,'#004691');
+  ctx.fillStyle=grad;
+  ctx.fillRect(0,0,512,512);
+  ctx.fillStyle='rgba(255,255,255,0.14)';
+  ctx.beginPath();
+  ctx.arc(256,256,175,0,Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle='#ffffff';
+  ctx.font='bold 240px -apple-system, sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.fillText('$',256,272);
+  const link=document.getElementById('appIcon');
+  if(link)link.href=c.toDataURL('image/png');
+})();
+
 // 🟦 MODO SIN INTERNET REAL PARA SAFARI IOS (SERVICE WORKER)
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -395,3 +426,4 @@ if ('serviceWorker' in navigator) {
 </script>
 </body>
 </html>
+
