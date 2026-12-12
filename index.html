@@ -1,12 +1,20 @@
-<!-- 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 -->
-<!-- 🟦 INICIO BLOQUE 1: ESTILOS Y CABECERA  -->
+
+Web final von modo avión con icono 
+
+
+
+
+
 <!-- 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; script-src 'self' 'unsafe-inline' blob:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; script-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob:; manifest-src 'self';">
   <title>Mis Gastos Pro</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, shrink-to-fit=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -51,6 +59,8 @@
 <!-- 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 -->
 <!-- 🟦 FIN BLOQUE 1                         -->
 <!-- 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 -->
+
+
 
 <!-- 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 -->
 <!-- 🟩 INICIO BLOQUE 2: PANTALLA HTML       -->
@@ -212,6 +222,7 @@ function killAll(){
 // 🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨
 // 🟨 FIN BLOQUE 3
 // 🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨
+
 // 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
 // 🟥 INICIO BLOQUE 4: RESPALDO Y SAFARI
 // 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
@@ -349,7 +360,6 @@ function ejecutarRestauracion(){
 function resetL(){lock=false;const b=document.getElementById('btnC');if(b){b.innerText="Limpiar Ciclo";b.style.color="var(--hsbc-color)"}}
 function resetInd(){indLock=-1;run()}
 
-// Blindaje anti-cierre modal en Atajos de iOS (evita que el scroll en el tope baje la ventana)
 (function blindarScrollModal(){
   const lista=document.getElementById('list');
   if(!lista)return;
