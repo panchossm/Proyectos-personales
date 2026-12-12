@@ -1,10 +1,12 @@
 // 🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪
 // 🟪 ARCHIVO SEPARADO: sw.js (MODO OFFLINE)
 // 🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪
-const CACHE_NAME = 'mis-gastos-pro-v1';
+const CACHE_NAME = 'mis-gastos-pro-v2';
 const ASSETS = [
   './',
-  './index.html'
+  './index.html',
+  './manifest.json',
+  './icon.png'
 ];
 
 self.addEventListener('install', (event) => {
