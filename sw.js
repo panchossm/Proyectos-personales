@@ -1,7 +1,7 @@
 // 🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪
 // 🟪 ARCHIVO SEPARADO: sw.js (MODO OFFLINE)
 // 🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪
-const CACHE_NAME = 'mis-gastos-pro-v2';
+const CACHE_NAME = 'mis-gastos-pro-v4';
 const ASSETS = [
   './',
   './index.html',

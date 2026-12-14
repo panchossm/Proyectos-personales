@@ -1,6 +1,4 @@
 
-
-
 <!-- 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 -->
 <!-- 🟦 INICIO BLOQUE 1: ESTILOS Y CABECERA  -->
 <!-- 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 -->
@@ -58,11 +56,6 @@
 <!-- 🟦 FIN BLOQUE 1                         -->
 <!-- 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 -->
 
-
-
-
-
-
 <!-- 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 -->
 <!-- 🟩 INICIO BLOQUE 2: PANTALLA HTML       -->
 <!-- 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 -->
@@ -92,16 +85,19 @@
       <div class="card-shadow" id="box" style="padding:12px;text-align:center;margin-bottom:12px;"><p id="lbl" style="font-size:11px;color:var(--texto-secundario);font-weight:600;text-transform:uppercase;margin-bottom:2px;">Total</p><div id="tot" style="font-size:30px;font-weight:700;color:var(--citi-color);">$0.00</div></div>
 
       <div class="card-shadow" style="padding:14px;margin-bottom:12px;width:100%;">
-        <input type="text" id="con" placeholder="¿En qué gastaste o concepto de ingreso?" style="width:100%;padding:11px;border-radius:10px;outline:none;margin-bottom:8px">
+        <input type="text" id="con" placeholder="¿En qué gastaste o concepto de abono?" style="width:100%;padding:11px;border-radius:10px;outline:none;margin-bottom:8px">
         <div style="display:flex;gap:8px;margin-bottom:8px">
           <input type="number" id="val" placeholder="Monto" inputmode="decimal" style="width:100%;padding:11px;border-radius:10px;outline:none">
-          <select id="cat" style="width:100%;padding:11px;border-radius:10px;outline:none;"><option value="🍕 Comida">Comida</option><option value="🚗 Transporte">Transporte</option><option value="🎬 Ocio">Ocio</option><option value="🏠 Casa ">Casa</option><option value="🛒 Personal">Personal</option><option value="🏧 Retiro">Retiro</option><option value="💰 Ingreso">Ingreso/Depósito</option><option value="📦 Otros">Otros</option></select>
+          <select id="cat" style="width:100%;padding:11px;border-radius:10px;outline:none;"><option value="🍕 Comida">Comida</option><option value="🚗 Transporte">Transporte</option><option value="🎬 Ocio">Ocio</option><option value="🏠 Casa ">Casa</option><option value="🛒 Personal">Personal</option><option value="🏧 Retiro">Retiro</option><option value="💰 Ingreso">Ingreso/Depósito</option><option value="💳 Pago a tarjeta">Pago a tarjeta</option><option value="📦 Otros">Otros</option></select>
         </div>
         <select id="pay" style="width:100%;padding:11px;border-radius:10px;outline:none;margin-bottom:10px"><option value="💵 Efectivo">Efectivo</option><option value="💳 Citibanamex">Citibanamex (Crédito)</option><option value="💳 HSBC">HSBC (Crédito)</option><option value="🏦 Banamex Débito">Banamex Débito</option></select>
         <button class="btn-main" onclick="add()">Guardar Registro</button>
       </div>
 
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;width:100%;padding: 0 4px;"><h3 style="font-size:15px;font-weight:700;color:var(--texto-secundario);margin:0;letter-spacing: -0.2px;">Historial</h3><button id="btnC" onclick="killAll()" style="display:none;background:none;border:none;color:var(--hsbc-color);font-size:13px;font-weight:700;">Limpiar Todo</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;width:100%;padding: 0 4px;">
+        <button type="button" onclick="exportarCorteCiclo()" style="background:var(--citi-badge);color:var(--citi-color);border:1px solid var(--borde-cristal);padding:7px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;">🧾 Generar Corte</button>
+        <button id="btnC" onclick="killAll()" style="display:none;background:var(--hsbc-badge);color:var(--hsbc-color);border:1px solid var(--borde-cristal);padding:7px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;">🗑️ Limpiar Ciclo</button>
+      </div>
 
       <div style="display:flex;flex-direction:column;gap:6px;width:100%;padding: 0 4px;margin-bottom:4px;">
         <div style="display:flex;gap:6px;width:100%;"><select id="fM" onchange="actualizarOpcionesCiclo(); run();" style="flex:1;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:600;"></select><select id="fY" onchange="run()" style="flex:1;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:600;"></select></div>
@@ -162,7 +158,9 @@ function sincronizarDiasCorte(pC){
   if(!pC){let cC=ini===1?"0-31":`1-${ini-1}`;document.getElementById('diaCorte').value=cC;localStorage.setItem('fDiaCorte',cC);}
   run();
 }
+
 function actualizarCorteManual(){localStorage.setItem('fDiaCorte',document.getElementById('diaCorte').value);run();}
+
 function perteneceAlCiclo(e,sm,sy,dI,valCorte){
   const gD=parseInt(e.d),gM=parseInt(e.m),gY=parseInt(e.y),sM=parseInt(sm),sY=parseInt(sy);
   const fechaGasto=new Date(gY,gM-1,gD).getTime();
@@ -179,24 +177,35 @@ function perteneceAlCiclo(e,sm,sy,dI,valCorte){
 function run(){
   const l=document.getElementById('list'),t=document.getElementById('tot'),b=document.getElementById('btnC'),p=document.getElementById('lbl'),sm=document.getElementById('fM').value,sy=document.getElementById('fY').value,mn=document.getElementById('fM').options[document.getElementById('fM').selectedIndex].text;
   let dI=parseInt(document.getElementById('diaInicio').value),valCorte=document.getElementById('diaCorte').value;p.innerText=`Periodo de ${mn} ${sy}`;l.innerHTML='';let tot=0,has=false,deudaCiti=0,deudaHsbc=0;
-  db.forEach(e=>{if(perteneceAlCiclo(e,sm,sy,dI,valCorte)){if(e.pa&&e.pa.includes("Citibanamex"))deudaCiti+=parseFloat(e.v);if(e.pa&&e.pa.includes("HSBC"))deudaHsbc+=parseFloat(e.v);}});
+  db.forEach(e=>{
+    if(perteneceAlCiclo(e,sm,sy,dI,valCorte)){
+      const esPago=e.ca&&e.ca.includes("Pago a tarjeta");
+      const mVal=parseFloat(e.v);
+      if(e.pa&&e.pa.includes("Citibanamex")){deudaCiti+=esPago?-mVal:mVal;}
+      if(e.pa&&e.pa.includes("HSBC")){deudaHsbc+=esPago?-mVal:mVal;}
+    }
+  });
   document.getElementById('saldo-citi').innerText=`$${deudaCiti.toFixed(2)}`;document.getElementById('saldo-hsbc').innerText=`$${deudaHsbc.toFixed(2)}`;document.getElementById('saldo-debito').innerText=`$${saldoDebito.toFixed(2)}`;localStorage.setItem('fSaldoDebito',JSON.stringify(saldoDebito));
   db.forEach((e,i)=>{
     if(perteneceAlCiclo(e,sm,sy,dI,valCorte)){
-      has=true;if(!e.ca.includes("Retiro")&&!e.ca.includes("Ingreso")){tot+=parseFloat(e.v);}
+      has=true;
+      if(!e.ca.includes("Retiro")&&!e.ca.includes("Ingreso")&&!e.ca.includes("Pago a tarjeta")){tot+=parseFloat(e.v);}
       const item=document.createElement('div');item.style="background:var(--bg-cristal);padding:12px 14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--borde-cristal);width:100%;box-sizing:border-box;margin-bottom:4px;box-shadow:0 4px 12px rgba(0,0,0,0.03);";
       let cP="background:var(--borde-cristal);color:var(--texto-secundario);";if(e.pa&&e.pa.includes("Citibanamex"))cP="background:var(--citi-badge);color:var(--citi-color);";if(e.pa&&e.pa.includes("HSBC"))cP="background:var(--hsbc-badge);color:var(--hsbc-color);";if(e.pa&&e.pa.includes("Débito"))cP="background:var(--debito-badge);color:var(--debito-color);";
       let bS="background:rgba(255,69,58,0.1);color:var(--hsbc-color);border:1px solid rgba(255,69,58,0.15);",bT="Borrar";if(indLock===i){bS="background:rgba(255,159,10,0.15);color:#ff9f0a;border:1px solid rgba(255,159,10,0.25);";bT="¿?";}
-      let cM="var(--hsbc-color)",pM="-$";if(e.ca.includes("Retiro")){cM="var(--citi-color)";pM="🏧 $";}if(e.ca.includes("Ingreso")){cM="var(--debito-color)";pM="+$";}
+      let cM="var(--hsbc-color)",pM="-$";if(e.ca.includes("Retiro")){cM="var(--citi-color)";pM="🏧 $";}if(e.ca.includes("Ingreso")){cM="var(--debito-color)";pM="+$";}if(e.ca.includes("Pago a tarjeta")){cM="var(--debito-color)";pM="💳 -$";}
       item.innerHTML=`<div><span style="font-size:14px;font-weight:600;color:var(--texto-principal);">${e.c}</span><br><div style="display:inline-block;background:var(--borde-cristal);color:var(--texto-secundario);font-size:10px;font-weight:600;padding:2px 6px;border-radius:6px;margin-top:4px;margin-right:4px;">${e.ca}</div><div style="display:inline-block;${cP}font-size:10px;font-weight:600;padding:2px 6px;border-radius:6px;margin-top:4px;">${e.pa||'💵 Efectivo'}</div><br><small style="font-size:11px;color:var(--texto-secundario);display:inline-block;margin-top:6px;">${e.d}/${e.m}</small></div><div style="display:flex;align-items:center;gap:10px"><span style="font-size:15px;font-weight:700;color:${cM}">${pM}${parseFloat(e.v).toFixed(2)}</span><button onclick="del(${i})" style="${bS}padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;">${bT}</button></div>`;l.appendChild(item);
     }
   });
-  if(!has){l.innerHTML='<div style="text-align:center;color:var(--texto-secundario);padding:20px;font-size:14px;width:100%;">No hay movimientos 🙌</div>';b.style.display='none'}else{if(!lock){b.style.display='block';b.innerText="Limpiar Ciclo";b.style.color="var(--hsbc-color)"}}
+  if(!has){l.innerHTML='<div style="text-align:center;color:var(--texto-secundario);padding:20px;font-size:14px;width:100%;">No hay movimientos 🙌</div>';b.style.display='none'}else{if(!lock){b.style.display='block';b.innerText="🗑️ Limpiar Ciclo";b.style.color="var(--hsbc-color)"}}
   t.innerText=`$${tot.toFixed(2)}`;localStorage.setItem('fDB',JSON.stringify(db));window.scrollTo(0,0);
 }
+
 function add(){
   const c=document.getElementById('con'),v=document.getElementById('val'),ca=document.getElementById('cat'),pa=document.getElementById('pay');if(!c.value||!v.value){alert('Llena los campos');return}
-  c.blur();v.blur();const monto=parseFloat(v.value);if(ca.value.includes("Retiro")&&!pa.value.includes("Débito")){alert("Los retiros solo de Banamex Débito.");return;}
+  c.blur();v.blur();const monto=parseFloat(v.value);
+  if(ca.value.includes("Retiro")&&!pa.value.includes("Débito")){alert("Los retiros solo de Banamex Débito.");return;}
+  if(ca.value.includes("Pago a tarjeta")&&!pa.value.includes("Citibanamex")&&!pa.value.includes("HSBC")){alert("Selecciona Citibanamex o HSBC para abonar a tarjeta.");return;}
   if(pa.value.includes("Débito")){if(ca.value.includes("Ingreso"))saldoDebito+=monto;else{if(monto>saldoDebito){alert("Saldo insuficiente");return}saldoDebito-=monto;}}
   const n=new Date();db.unshift({c:c.value,v:v.value,ca:ca.value,pa:pa.value,d:String(n.getDate()).padStart(2,'0'),m:String(n.getMonth()+1).padStart(2,'0'),y:String(n.getFullYear())});
   const dI=parseInt(document.getElementById('diaInicio').value),valCorte=document.getElementById('diaCorte').value;
@@ -220,9 +229,10 @@ function killAll(){
     db=db.filter(e=>!perteneceAlCiclo(e,sm,sy,dI,valCorte));resetL();run();
   }
 }
-// 🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨
+
+// 🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨
 // 🟨 FIN BLOQUE 3
-// 🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨
+// 🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨
 
 // 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
 // 🟥 INICIO BLOQUE 4: RESPALDO Y SAFARI
@@ -320,6 +330,50 @@ function cerrarPanelBackup(){
   estabilizarPantalla();
 }
 
+async function exportarCorteCiclo(){
+  const sm=document.getElementById('fM').value,sy=document.getElementById('fY').value;
+  const mn=document.getElementById('fM').options[document.getElementById('fM').selectedIndex].text;
+  const txtIni=document.getElementById('diaInicio').options[document.getElementById('diaInicio').selectedIndex].text;
+  const txtCor=document.getElementById('diaCorte').options[document.getElementById('diaCorte').selectedIndex].text;
+  const dI=parseInt(document.getElementById('diaInicio').value),valCorte=document.getElementById('diaCorte').value;
+  
+  let totGastos=0,deudaCiti=0,deudaHsbc=0,abonosCiti=0,abonosHsbc=0,movsTexto=[];
+  db.forEach(e=>{
+    if(perteneceAlCiclo(e,sm,sy,dI,valCorte)){
+      const mVal=parseFloat(e.v);
+      const esPago=e.ca&&e.ca.includes("Pago a tarjeta");
+      if(e.pa&&e.pa.includes("Citibanamex")){if(esPago){deudaCiti-=mVal;abonosCiti+=mVal;}else{deudaCiti+=mVal;}}
+      if(e.pa&&e.pa.includes("HSBC")){if(esPago){deudaHsbc-=mVal;abonosHsbc+=mVal;}else{deudaHsbc+=mVal;}}
+      if(!e.ca.includes("Retiro")&&!e.ca.includes("Ingreso")&&!esPago){totGastos+=mVal;}
+      let signo=esPago?"💳 -$" : (e.ca.includes("Ingreso")?"+$" : (e.ca.includes("Retiro")?"🏧 $" : "-$"));
+      movsTexto.push(`• ${e.d}/${e.m} | ${e.c} (${e.ca} - ${e.pa||'Efectivo'}): ${signo}${mVal.toFixed(2)}`);
+    }
+  });
+
+  if(movsTexto.length===0){alert("⚠️ No hay movimientos registrados en este ciclo para generar corte.");return;}
+
+  const ahora=new Date();
+  const reporte=`🧾 CORTE DE CICLO - MIS GASTOS PRO\n📅 Periodo: ${mn} ${sy} (${txtIni} al ${txtCor})\n🕒 Generado: ${formatearFechaLegible(ahora)}\n----------------------------------\n💰 Gasto Total del Ciclo: $${totGastos.toFixed(2)}\n💳 Citi Crédito (Saldo): $${deudaCiti.toFixed(2)} (Abonos: $${abonosCiti.toFixed(2)})\n💳 HSBC Crédito (Saldo): $${deudaHsbc.toFixed(2)} (Abonos: $${abonosHsbc.toFixed(2)})\n🏦 Banamex Débito Actual: $${saldoDebito.toFixed(2)}\n----------------------------------\n📝 DETALLE DE MOVIMIENTOS (${movsTexto.length}):\n${movsTexto.join('\n')}`;
+  const nombreArchivo=`Corte_${mn}_${sy}.txt`;
+
+  if(navigator.share){
+    try{
+      const archivoTxt=new File([reporte],nombreArchivo,{type:'text/plain'});
+      if(navigator.canShare&&navigator.canShare({files:[archivoTxt]})){
+        await navigator.share({files:[archivoTxt],title:nombreArchivo});
+      }else{
+        await navigator.share({title:nombreArchivo,text:reporte});
+      }
+    }catch(e){}
+    setTimeout(estabilizarPantalla,250);
+    return;
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    await navigator.clipboard.writeText(reporte).catch(()=>{});
+  }
+  alert("✅ ¡Corte de ciclo copiado! Ya puedes pegarlo en tus Notas.");
+}
+
 function ejecutarRestauracion(){
   const campo=document.getElementById('campoBackup');
   campo.blur();
@@ -358,7 +412,7 @@ function ejecutarRestauracion(){
   }
 }
 
-function resetL(){lock=false;const b=document.getElementById('btnC');if(b){b.innerText="Limpiar Ciclo";b.style.color="var(--hsbc-color)"}}
+function resetL(){lock=false;const b=document.getElementById('btnC');if(b){b.innerText="🗑️ Limpiar Ciclo";b.style.color="var(--hsbc-color)"}}
 function resetInd(){indLock=-1;run()}
 
 (function blindarScrollModal(){
@@ -406,3 +460,5 @@ if ('serviceWorker' in navigator) {
 </script>
 </body>
 </html>
+
+
